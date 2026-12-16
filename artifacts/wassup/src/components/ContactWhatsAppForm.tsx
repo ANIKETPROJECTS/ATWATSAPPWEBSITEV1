@@ -248,7 +248,7 @@ export default function ContactWhatsAppForm() {
                     <div className="demo-message from-business contact-wa-message contact-wa-followup">
                       <span className="contact-wa-sender">Need help sooner?</span>
                       <span className="demo-message-copy">
-                        Call <a href="tel:+919167959756">+91 91679 59756</a> or email{' '}
+                        Call <a href="tel:+918600126395">+91 86001 26395</a> or email{' '}
                         <a href="mailto:info@atwassup.com">info@atwassup.com</a>.
                       </span>
                     </div>

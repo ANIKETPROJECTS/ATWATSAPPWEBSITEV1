@@ -56,11 +56,10 @@ import workspaceDashboardSoftwarePreview from '@assets/Screenshot_2026-11-16_at_
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 
 const queryClient = new QueryClient();
-const officeAddress =
-  'Hubtown Greenwood CHS, Flat no. 805/A Wing, 8th Floor, Pokhran Road No. 1, Vartak Nagar, Thane (W), 400606';
 const officeMapUrl =
-  'https://www.google.com/maps?um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=Kff7Yb0Guec7MT7HvCMLyFxF&daddr=Pokhran+Road+No.+1,+next+to+Apana+Bhandar,+Jay+Jaywanti+Society,+Vartak+Naka,+Thane+West,+Thane,+Maharashtra+400606';
-const officeMapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(officeAddress)}&output=embed`;
+  'https://www.google.com/maps/place/Khanna+Compound+vithalwadi+West/@19.2391445,73.1306871,19z/data=!4m6!3m5!1s0x3be795a97f706997:0x602efd2b29b49dba!8m2!3d19.2391405!4d73.131263!16s%2Fg%2F11gj44cx3w?hl=en-US&entry=ttu&g_ep=EgoyMDI2MTIxMy4wIKXMDSoASAFQAw%3D%3D';
+const officeMapEmbedUrl =
+  'https://maps.google.com/maps?q=19.2391405,73.131263&z=19&output=embed';
 
 const capabilities = [
   { id: 'api-setup', group: 'connect', titleKeys: ['WhatsApp Business API onboarding'] },
@@ -910,18 +909,18 @@ function Home() {
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-[.12em] text-black/45">{t('site.officeAddress')}</p>
                     <address className="mt-1.5 not-italic text-[13px] font-medium leading-5 text-black">
-                      Hubtown Greenwood CHS,<br />
-                      Flat no. 805/A Wing, 8th Floor,<br />
-                      Pokhran Road No. 1, Vartak Nagar,<br />
-                      Thane (W), 400606
+                      Khanna Compound, Chawl No. 8/1,<br />
+                      Vitthalwadi Road, Near Hanuman Mandir,<br />
+                      Ulhasnagar 3, Ulhasnagar, Thane,<br />
+                      Maharashtra - 421002, India
                     </address>
                   </div>
                 </div>
 
                 <div className="mt-3 grid gap-2 border-t border-black/8 pt-3 sm:grid-cols-2">
-                  <a href="tel:+919167959756" className="flex min-w-0 items-center gap-2.5 rounded-xl bg-[#f7f8f3] px-3 py-2.5 text-[13px] font-semibold text-black transition hover:bg-[#3acd32]/10">
+                  <a href="tel:+918600126395" className="flex min-w-0 items-center gap-2.5 rounded-xl bg-[#f7f8f3] px-3 py-2.5 text-[13px] font-semibold text-black transition hover:bg-[#3acd32]/10">
                     <Phone size={15} className="shrink-0 text-[#3acd32]" aria-hidden="true" />
-                    <span>+91 91679 59756</span>
+                    <span>+91 86001 26395</span>
                   </a>
                   <a href="mailto:info@atwassup.com" className="flex min-w-0 items-center gap-2.5 rounded-xl bg-[#f7f8f3] px-3 py-2.5 text-[13px] font-semibold text-black transition hover:bg-[#3acd32]/10">
                     <Mail size={15} className="shrink-0 text-[#3acd32]" aria-hidden="true" />
@@ -932,7 +931,7 @@ function Home() {
 
               <div className="relative mt-3 min-h-[150px] flex-1 overflow-hidden rounded-[20px] border border-black/10 bg-white shadow-[0_12px_32px_rgba(15,23,42,.05)]">
                 <iframe
-                  title="Map to the AtWassup office in Thane"
+                  title="Map to the AtWassup office in Ulhasnagar, Thane"
                   src={officeMapEmbedUrl}
                   className="absolute inset-0 h-full w-full border-0"
                   loading="lazy"
@@ -1050,12 +1049,12 @@ function Home() {
               <h2 className="text-sm font-bold uppercase tracking-[.12em] text-black">{t('nav.contact')}</h2>
               <div className="mt-4 space-y-4">
                 <a
-                  href="tel:+919167959756"
+                  href="tel:+918600126395"
                   data-testid="footer-contact-phone"
                   className="flex items-center gap-3 text-base font-medium text-black transition hover:text-black"
                 >
                   <img src={contactPhonePath} alt="" loading="lazy" decoding="async" className="h-6 w-6 shrink-0 object-contain" />
-                  +91 91679 59756
+                  +91 86001 26395
                 </a>
                 <a
                   href="mailto:info@atwassup.com"
@@ -1074,7 +1073,7 @@ function Home() {
                 >
                   <img src={contactLocationPath} alt="" loading="lazy" decoding="async" className="mt-0.5 h-6 w-6 shrink-0 object-contain" />
                   <span>
-                    Hubtown Greenwood CHS, Flat no. 805/A Wing, 8th Floor, Pokhran Road No. 1, Vartak Nagar, Thane (W), 400606
+                     Khanna Compound, Chawl No. 8/1, Vitthalwadi Road, Near Hanuman Mandir, Ulhasnagar 3, Ulhasnagar, Thane, Maharashtra - 421002, India
                   </span>
                 </a>
               </div>

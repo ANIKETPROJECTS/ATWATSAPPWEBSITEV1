@@ -202,7 +202,7 @@ export default function AtWassupAssistant() {
             </div>
             <div className="atw-assistant-header-actions">
               <a
-                href="https://wa.me/919167959756"
+                href="https://wa.me/918600126395"
                 target="_blank"
                 rel="noreferrer"
                 className="atw-assistant-header-contact"
@@ -212,7 +212,7 @@ export default function AtWassupAssistant() {
                 <img src={whatsappIcon} alt="" aria-hidden="true" />
               </a>
               <a
-                href="tel:+919167959756"
+                href="tel:+918600126395"
                 className="atw-assistant-header-contact"
                 aria-label={copy.callContact}
                 data-testid="assistant-header-call"
