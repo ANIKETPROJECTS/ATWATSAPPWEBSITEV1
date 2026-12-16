@@ -40,7 +40,6 @@ import metaBusinessPartnerPath from './assets/meta-business-partner.webp';
 import metaTechProviderPath from './assets/meta-tech-provider.webp';
 import verifiedBusinessBadge from './assets/verified-business.svg';
 import logoPath from './assets/airavata-technologies-logo.svg';
-import airavataTriangleSourcePath from './assets/airavata-technologies-mark-source.svg';
 import contactEmailPath from './assets/contact-email.png';
 import contactLocationPath from './assets/contact-location.png';
 import contactPhonePath from './assets/contact-phone.png';
@@ -1124,7 +1123,7 @@ function Home() {
             </div>
           </div>
 
-          <div className="flex w-full flex-col items-start gap-3 pt-4 text-xs text-black sm:flex-row sm:items-center sm:justify-between sm:text-sm">
+          <div className="flex w-full flex-col items-start gap-3 pt-4 text-xs text-black sm:flex-row sm:items-center sm:justify-start sm:text-sm">
             <div className="flex w-full flex-nowrap items-center gap-2 sm:contents">
               <p className="shrink-0 whitespace-nowrap text-left text-[11px] sm:text-sm">
                 © {new Date().getFullYear()} AtWassup. {t('site.footerRights')}
@@ -1138,28 +1137,6 @@ function Home() {
                 <span className="whitespace-nowrap text-[11px] font-normal text-black sm:text-sm">{t('site.footerMadeInIndia')}</span>
               </div>
             </div>
-            <a
-              href="https://www.airavatatechnologies.com/"
-              target="_blank"
-              rel="noreferrer"
-              className="flex w-full items-center justify-start gap-2 pr-16 text-left text-xs leading-relaxed text-black hover:underline sm:w-auto sm:justify-end sm:pr-20 sm:text-right sm:text-sm"
-            >
-              <svg
-                viewBox="60 30 255 212"
-                className="h-8 w-9 shrink-0 scale-110"
-                aria-hidden="true"
-              >
-                <image
-                  href={airavataTriangleSourcePath}
-                  x="0"
-                  y="0"
-                  width="375"
-                  height="375"
-                  preserveAspectRatio="none"
-                />
-              </svg>
-              <span className="min-w-0">{t('site.footerCompanyCredit')}</span>
-            </a>
           </div>
         </div>
       </footer>
