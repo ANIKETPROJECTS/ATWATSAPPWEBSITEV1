@@ -1,45 +1,29 @@
-# [Project name]
+# AtWassup
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+AtWassup is a marketing website for an AI-powered WhatsApp Business automation platform.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- Use Replit's Run button to start the managed `artifacts/wassup: web` and `artifacts/api-server: API Server` services. The web service serves the site; the API handles demo and contact requests at `/api`.
+- `pnpm install --frozen-lockfile` — install dependencies from the pnpm lockfile
+- `pnpm run typecheck` — typecheck all workspace packages
+- `pnpm --filter @workspace/wassup run typecheck` — typecheck the website
+- `pnpm --filter @workspace/api-server run typecheck` — typecheck the API
+- SMTP secrets required for email delivery: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, and `LEAD_INBOX`
+- PostgreSQL is not required by the current website or API runtime
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- pnpm workspaces, Node.js 20+, and TypeScript
+- Website: React, Vite, and Tailwind CSS
+- API: Express 5, with Zod request validation and SMTP email delivery
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
-
-## Architecture decisions
-
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
-
-## Product
-
-_Describe the high-level user-facing capabilities of this app once they exist._
-
-## User preferences
-
-_Populate as you build — explicit user instructions worth remembering across sessions._
-
-## Gotchas
-
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- `artifacts/wassup` — public marketing website
+- `artifacts/api-server` — health and lead-submission API
+- `lib/api-spec` — API contract; generated client and validation packages are in `lib/api-client-react` and `lib/api-zod`
 
 ## Pointers
 
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- `.env.example` contains placeholders only. Keep real SMTP credentials in Replit Secrets, not in tracked files.
