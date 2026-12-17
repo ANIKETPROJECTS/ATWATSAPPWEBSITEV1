@@ -69,7 +69,7 @@ export default function LegalPageLayout({
             role="note"
             className="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950"
           >
-            This document is for general information and does not constitute legal advice. Consult a qualified lawyer for legal matters.
+            For general information only; not legal advice.
           </aside>
           <article className="rounded-3xl border border-black/10 bg-white px-5 py-7 shadow-[0_12px_32px_rgba(15,23,42,.05)] sm:px-10 sm:py-11">
             <header className="border-b border-black/10 pb-6">
