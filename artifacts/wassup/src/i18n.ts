@@ -109,7 +109,7 @@ const translations: Partial<Record<LanguageCode, Record<string, string>>> = {
     'site.footerFindUs': 'Find us',
     'site.privacyPolicy': 'Privacy Policy',
     'site.refundPolicy': 'Refund Policy',
-    'site.termsConditions': 'Terms & Conditions',
+    'site.termsConditions': 'Terms of Service',
     'site.footerTagline': 'WhatsApp Business API, AI chatbot, and Flow solutions.',
     'site.footerMadeInIndia': 'Made in India',
     'site.footerRights': 'All rights reserved.',

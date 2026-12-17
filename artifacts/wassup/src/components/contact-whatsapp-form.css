@@ -57,12 +57,12 @@
   position: relative;
   display: grid;
   flex: 0 0 auto;
-  gap: 5px;
+  gap: 3px;
   align-self: stretch;
   border: 1px solid #e3e8e4;
   border-radius: 9px;
   background: #fff;
-  padding: 9px;
+  padding: 8px;
   color: #000;
   font: inherit;
 }
@@ -234,8 +234,8 @@
 }
 
 .contact-wa-textarea {
-  height: 47px;
-  min-height: 47px;
+  height: 40px;
+  min-height: 40px;
   resize: vertical;
 }
 
@@ -278,6 +278,20 @@
 .contact-wa-submit:disabled {
   cursor: wait;
   opacity: .7;
+}
+
+.contact-wa-consent {
+  margin: 1px 0 0;
+  color: #475569;
+  font-size: 8px;
+  line-height: 1.2;
+}
+
+.contact-wa-consent a {
+  color: #166534;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 1px;
 }
 
 .contact-wa-success-flow {

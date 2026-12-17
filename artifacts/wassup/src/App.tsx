@@ -13,7 +13,6 @@ import {
   Link2,
   Mail,
   MapPin,
-  Menu,
   Phone,
   Send,
   Sparkles,
@@ -23,9 +22,10 @@ import {
 } from 'lucide-react';
 import { useSubmitDemoRequest } from '@workspace/api-client-react';
 import { ErrorBoundary } from '@/components/error-boundary';
-import LanguageSelector from '@/components/LanguageSelector';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
+import SiteHeader from '@/components/SiteHeader';
+import SiteFooter from '@/components/SiteFooter';
 import CommerceDemo from '@/components/hero/CommerceDemo';
 import { FigmaSvgCrop } from '@/components/hero/FigmaChrome';
 import HeroFeatureFlow, { type HeroFeatureStage } from '@/components/hero/HeroFeatureFlow';
@@ -35,7 +35,10 @@ import AtWassupAssistant from '@/components/chatbot/AtWassupAssistant';
 import ClinicAppointmentDemo from '@/components/flows/ClinicAppointmentDemo';
 import ContactWhatsAppForm from '@/components/ContactWhatsAppForm';
 import NotFound from '@/pages/not-found';
-import madeInIndiaFlagPath from './assets/made-in-india-flag.png';
+import PrivacyPolicy from '@/pages/legal/PrivacyPolicy';
+import RefundPolicy from '@/pages/legal/RefundPolicy';
+import TermsOfService from '@/pages/legal/TermsOfService';
+import { officeMapEmbedUrl, officeMapUrl } from '@/constants/site-contact';
 import metaBusinessPartnerPath from './assets/meta-business-partner.webp';
 import metaTechProviderPath from './assets/meta-tech-provider.webp';
 import verifiedBusinessBadge from './assets/verified-business.svg';
@@ -55,10 +58,6 @@ import workspaceDashboardSoftwarePreview from '@assets/Screenshot_2026-11-16_at_
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 
 const queryClient = new QueryClient();
-const officeMapUrl =
-  'https://www.google.com/maps/place/Khanna+Compound+vithalwadi+West/@19.2391445,73.1306871,19z/data=!4m6!3m5!1s0x3be795a97f706997:0x602efd2b29b49dba!8m2!3d19.2391405!4d73.131263!16s%2Fg%2F11gj44cx3w?hl=en-US&entry=ttu&g_ep=EgoyMDI2MTIxMy4wIKXMDSoASAFQAw%3D%3D';
-const officeMapEmbedUrl =
-  'https://maps.google.com/maps?q=19.2391405,73.131263&z=19&output=embed';
 
 const capabilities = [
   { id: 'api-setup', group: 'connect', titleKeys: ['WhatsApp Business API onboarding'] },
@@ -483,77 +482,6 @@ function HeroAtWassupWordmark() {
   );
 }
 
-function Nav({ onLead }: { onLead: () => void }) {
-  const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const closeMenu = () => setOpen(false);
-  return (
-    <header
-      onKeyDown={(event) => {
-        if (event.key === 'Escape') {
-          closeMenu();
-          menuButtonRef.current?.focus();
-        }
-      }}
-      className="absolute inset-x-0 top-0 z-40 border-b border-black/5 bg-white/95 shadow-[0_4px_18px_rgba(10,20,10,.06)] backdrop-blur-md"
-    >
-      <div className="site-header-shell relative flex h-16 items-center justify-between sm:h-[72px] lg:h-[84px]">
-        <a href="#top" data-testid="link-logo" className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 shrink-0 items-center lg:static lg:translate-x-0 lg:translate-y-0">
-          <img
-            src={logoPath}
-            alt="AtWassup — AI WhatsApp Marketing Automation"
-            className="header-logo-image h-[72px] w-[min(340px,calc(100vw_-_80px))] object-cover object-[center_52%] sm:h-[76px] sm:w-[min(340px,calc(100vw_-_80px))] lg:h-[84px] lg:w-[min(360px,calc(100vw_-_104px))]"
-          />
-        </a>
-        <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:flex xl:gap-8">
-          <a data-testid="link-ai-features" href="#features" className="site-nav-link">{t('nav.features')}</a>
-          <a data-testid="link-how-it-works" href="#how-it-works" className="site-nav-link">{t('nav.howItWorks')}</a>
-          <a data-testid="link-pricing" href="#pricing" className="site-nav-link">{t('nav.pricing')}</a>
-          <a data-testid="link-contact" href="#contact" className="site-nav-link">{t('nav.contact')}</a>
-        </nav>
-        <div className="site-nav-actions hidden lg:flex">
-          <button data-testid="button-book-demo" onClick={onLead} className="header-action header-action-primary">{t('nav.scheduleDemo')}</button>
-          <a data-testid="button-login" href="https://app.atwassup.com" className="header-action header-action-secondary">{t('nav.login')}</a>
-          <LanguageSelector />
-        </div>
-        <button
-          ref={menuButtonRef}
-          type="button"
-          data-testid="button-mobile-menu"
-          onClick={() => setOpen(!open)}
-          aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={open}
-          aria-controls="mobile-navigation-panel"
-          className="relative z-10 ml-auto flex h-11 w-11 shrink-0 items-center justify-center text-black transition-colors hover:text-[#3acd32] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3acd32] lg:hidden"
-        >
-          {open ? <X size={20} /> : <Menu size={20} />}
-        </button>
-      </div>
-      <div
-        id="mobile-navigation-panel"
-        aria-hidden={!open}
-        inert={!open}
-        className={`section-shell mobile-menu-shell lg:hidden${open ? ' is-open' : ''}`}
-      >
-          <nav aria-label="Mobile navigation" className="mobile-menu-panel mb-3 rounded-2xl border border-black/10 bg-white p-3 shadow-xl">
-            <a data-testid="mobile-link-ai-features" href="#features" onClick={closeMenu} className="site-nav-link">{t('nav.features')}</a>
-            <a data-testid="mobile-link-how-it-works" href="#how-it-works" onClick={closeMenu} className="site-nav-link">{t('nav.howItWorks')}</a>
-            <a data-testid="mobile-link-pricing" href="#pricing" onClick={closeMenu} className="site-nav-link">{t('nav.pricing')}</a>
-            <a data-testid="mobile-link-contact" href="#contact" onClick={closeMenu} className="site-nav-link">{t('nav.contact')}</a>
-            <div className="mt-3">
-              <LanguageSelector mobile />
-            </div>
-            <div className="mobile-menu-actions mt-3 grid grid-cols-2 gap-2">
-              <button data-testid="mobile-button-book-demo" onClick={() => { closeMenu(); onLead(); }} className="header-action header-action-primary w-full">{t('nav.scheduleDemo')}</button>
-              <a data-testid="mobile-link-login" href="https://app.atwassup.com" onClick={closeMenu} className="header-action header-action-secondary w-full">{t('nav.login')}</a>
-            </div>
-          </nav>
-      </div>
-    </header>
-  );
-}
-
 function Home() {
   const { t, i18n } = useTranslation();
   const [leadOpen, setLeadOpen] = useState(false);
@@ -621,7 +549,7 @@ function Home() {
 
   return (
     <main className="noise min-h-[100dvh] bg-[#fcfbf8]" id="top">
-      <Nav onLead={() => setLeadOpen(true)} />
+      <SiteHeader onLead={() => setLeadOpen(true)} />
       <section className="hero-section relative overflow-hidden pb-8 pt-20 sm:pb-10 sm:pt-28 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:pb-[14px] lg:pt-[72px]">
         <div className="section-shell hero-shell relative grid items-start gap-3 sm:gap-6 lg:grid-cols-[1.02fr_.98fr] lg:items-center lg:gap-x-5 lg:gap-y-0">
           <div ref={heroReveal} className="reveal hero-heading">
@@ -985,161 +913,7 @@ function Home() {
         </div>
       </section>
 
-      <footer
-        id="footer"
-        className="relative overflow-hidden border-t border-black/5 bg-white pt-12 pb-[calc(1rem+env(safe-area-inset-bottom))] font-sans text-black sm:pt-14 sm:pb-5"
-        data-testid="footer"
-      >
-        <div className="relative mx-auto w-[calc(100%-40px)] max-w-[1440px] sm:w-[calc(100%-64px)] lg:w-[calc(100%-80px)]">
-          <div className="grid grid-cols-2 gap-x-5 gap-y-8 pb-3 md:gap-x-10 md:gap-y-9 xl:grid-cols-[1.2fr_.7fr_1.2fr_.85fr_1.2fr] xl:gap-x-7">
-            <div className="order-1 col-span-2 md:order-5 md:col-span-1 xl:order-1">
-              <a href="#top" aria-label="AtWassup home" data-testid="footer-link-home">
-                <img
-                  src={logoPath}
-                  alt="AtWassup — AI WhatsApp Marketing Automation"
-                  className="h-[90px] w-full max-w-[320px] object-cover object-[center_52%]"
-                />
-              </a>
-              <p className="mt-2 max-w-[290px] text-base leading-relaxed text-black">
-                {t('site.footerTagline')}
-              </p>
-              <div className="mt-5 flex items-center">
-                <img
-                  src={metaBusinessPartnerPath}
-                  alt="Meta Business Partner"
-                  data-testid="footer-meta-business-partner"
-                  loading="lazy"
-                  decoding="async"
-                  className="h-[56px] w-[165px] object-contain object-left"
-                />
-              </div>
-              <div className="mt-5 flex items-center gap-3" role="group" aria-label="Social media">
-                {[
-                  { name: 'Facebook', image: socialFacebookPath },
-                  { name: 'Instagram', image: socialInstagramPath },
-                  { name: 'YouTube', image: socialYoutubePath },
-                  { name: 'LinkedIn', image: socialLinkedinPath },
-                ].map(({ name, image }) => (
-                  <span
-                    key={name}
-                    role="img"
-                    aria-label={`${name} link to be added`}
-                    title={`${name} link coming soon`}
-                    data-testid={`footer-social-${name.toLowerCase()}`}
-                    className="flex h-10 w-10 items-center justify-center transition-opacity hover:opacity-75"
-                  >
-                    <img src={image} alt="" loading="lazy" decoding="async" className="h-8 w-8 object-contain" />
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <nav aria-label="Footer navigation" className="order-2 md:order-1 xl:order-2">
-              <h2 className="text-sm font-bold uppercase tracking-[.12em] text-black">{t('site.footerExplore')}</h2>
-              <ul className="mt-4 space-y-3.5 text-base font-medium text-black">
-                <li><a data-testid="footer-link-features" href="#features" className="transition hover:text-black">{t('nav.features')}</a></li>
-                <li><a data-testid="footer-link-how-it-works" href="#how-it-works" className="transition hover:text-black">{t('nav.howItWorks')}</a></li>
-                <li><a data-testid="footer-link-pricing" href="#pricing" className="transition hover:text-black">{t('nav.pricing')}</a></li>
-                <li><a data-testid="footer-link-contact" href="#contact" className="transition hover:text-black">{t('nav.contact')}</a></li>
-              </ul>
-            </nav>
-
-            <div className="order-4 col-span-2 md:order-2 md:col-span-1 xl:order-3" data-testid="footer-company-contact">
-              <h2 className="text-sm font-bold uppercase tracking-[.12em] text-black">{t('nav.contact')}</h2>
-              <div className="mt-4 space-y-4">
-                <a
-                  href="tel:+918600126395"
-                  data-testid="footer-contact-phone"
-                  className="flex items-center gap-3 text-base font-medium text-black transition hover:text-black"
-                >
-                  <img src={contactPhonePath} alt="" loading="lazy" decoding="async" className="h-6 w-6 shrink-0 object-contain" />
-                  +91 86001 26395
-                </a>
-                <a
-                  href="mailto:info@atwassup.com"
-                  data-testid="footer-contact-email"
-                  className="flex items-center gap-3 text-base font-medium text-black transition hover:text-black"
-                >
-                  <img src={contactEmailPath} alt="" loading="lazy" decoding="async" className="h-6 w-6 shrink-0 object-contain" />
-                  info@atwassup.com
-                </a>
-                <a
-                  href={officeMapUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  data-testid="footer-link-directions"
-                  className="flex items-start gap-3 text-base font-medium leading-6 text-black transition hover:text-black"
-                >
-                  <img src={contactLocationPath} alt="" loading="lazy" decoding="async" className="mt-0.5 h-6 w-6 shrink-0 object-contain" />
-                  <span>
-                     Khanna Compound, Chawl No. 8/1, Vitthalwadi Road, Near Hanuman Mandir, Ulhasnagar 3, Ulhasnagar, Thane, Maharashtra - 421002, India
-                  </span>
-                </a>
-              </div>
-            </div>
-
-            <nav aria-label="Legal" className="order-3 md:order-3 xl:order-4">
-              <h2 className="text-sm font-bold uppercase tracking-[.12em] text-black">{t('site.footerLegal')}</h2>
-              <ul className="mt-4 space-y-3.5 text-base font-medium text-black">
-                <li>
-                  <span
-                    data-testid="footer-link-privacy-policy"
-                    className="block"
-                  >
-                    {t('site.privacyPolicy')}
-                  </span>
-                </li>
-                <li>
-                  <span
-                    data-testid="footer-link-refund-policy"
-                    className="block"
-                  >
-                    {t('site.refundPolicy')}
-                  </span>
-                </li>
-                <li>
-                  <span
-                    data-testid="footer-link-terms"
-                    className="block"
-                  >
-                    {t('site.termsConditions')}
-                  </span>
-                </li>
-              </ul>
-            </nav>
-
-            <div className="order-5 col-span-2 md:order-4 md:col-span-1 xl:order-5">
-              <h2 className="text-sm font-bold uppercase tracking-[.12em] text-black">{t('site.footerFindUs')}</h2>
-              <div className="relative mt-4 h-[190px] overflow-hidden rounded-2xl border border-black/10 bg-[#f4f7f1]">
-                <iframe
-                  title="AtWassup office location in Thane"
-                  src={officeMapEmbedUrl}
-                  className="absolute inset-0 h-full w-full border-0"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  allowFullScreen
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="flex w-full flex-col items-start gap-3 pt-4 text-xs text-black sm:flex-row sm:items-center sm:justify-start sm:text-sm">
-            <div className="flex w-full flex-nowrap items-center gap-2 sm:contents">
-              <p className="shrink-0 whitespace-nowrap text-left text-[11px] sm:text-sm">
-                © {new Date().getFullYear()} AtWassup. {t('site.footerRights')}
-              </p>
-              <div className="inline-flex shrink-0 items-center gap-1.5" data-testid="footer-made-in-india">
-              <img
-                src={madeInIndiaFlagPath}
-                alt=""
-                className="h-6 w-9 object-contain sm:h-9 sm:w-[54px]"
-              />
-                <span className="whitespace-nowrap text-[11px] font-normal text-black sm:text-sm">{t('site.footerMadeInIndia')}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
       <AtWassupAssistant />
       {demoOpen && <DemoModal onClose={() => setDemoOpen(false)} />}
       {leadOpen && <LeadModal onClose={() => setLeadOpen(false)} />}
@@ -1148,7 +922,17 @@ function Home() {
 }
 
 function Router() {
-  return <RoutedErrorBoundary><Switch><Route path="/" component={Home} /><Route component={NotFound} /></Switch></RoutedErrorBoundary>;
+  return (
+    <RoutedErrorBoundary>
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route path="/privacy-policy" component={PrivacyPolicy} />
+        <Route path="/refund-policy" component={RefundPolicy} />
+        <Route path="/terms" component={TermsOfService} />
+        <Route component={NotFound} />
+      </Switch>
+    </RoutedErrorBoundary>
+  );
 }
 
 function RoutedErrorBoundary({ children }: { children: ReactNode }) {

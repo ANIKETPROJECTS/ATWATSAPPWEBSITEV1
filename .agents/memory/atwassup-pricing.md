@@ -9,4 +9,8 @@ For customer-facing pricing copy, keep the message short and plain: one plan, al
 
 **Why:** The user clarified the pricing model and asked for simple, professional pricing copy without theory-heavy content.
 
-**How to apply:** Present one annual AtWassup subscription and list Meta messaging rates separately. Do not add subscription tiers or an AtWassup markup to Meta charges; keep the section concise, open, and easy to scan. If animating the price, use a brief decorative wipe and keep the final price continuously clear. Make applicable GST explicit, and use a brief generic comparison rather than unsupported competitor price claims.
+The user also set the cancellation policy: if a customer cancels service, the remaining unused amount is not refundable.
+
+**Why:** The user clarified the pricing model and asked for simple, professional pricing copy without theory-heavy content. They explicitly set the cancellation refund rule.
+
+**How to apply:** Present one annual AtWassup subscription and list Meta messaging rates separately. Do not add subscription tiers or an AtWassup markup to Meta charges; keep the section concise, open, and easy to scan. If animating the price, use a brief decorative wipe and keep the final price continuously clear. Make applicable GST explicit, and use a brief generic comparison rather than unsupported competitor price claims. State the non-refundable remaining balance consistently on refund and cancellation pages.

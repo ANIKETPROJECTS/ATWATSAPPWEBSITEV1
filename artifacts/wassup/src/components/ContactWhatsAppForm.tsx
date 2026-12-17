@@ -421,6 +421,10 @@ export default function ContactWhatsAppForm() {
                         <Send size={10} aria-hidden="true" />
                         {submitRequest.isPending ? t('form.sending') : t('form.sendDetails')}
                       </button>
+                      <p className="contact-wa-consent">
+                        By submitting, you agree to our <a href="/terms">Terms of Service</a> and{' '}
+                        <a href="/privacy-policy">Privacy Policy</a>, and to being contacted by us by phone, email or WhatsApp about your enquiry.
+                      </p>
                     </form>
                   </Form>
                 )}
